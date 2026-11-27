@@ -1,0 +1,240 @@
+
+
+
+{% extends "base.html" %}
+
+{% block title %}Prediction Result{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <!-- Page heading -->
+    <div class="mb-4">
+        <h2 class="fw-bold">Plant Disease Detection Result</h2>
+        <p class="text-muted">
+            Image processing and CNN classification results
+        </p>
+    </div>
+
+
+    {% if prediction.original_image %}
+
+    <!-- Image comparison -->
+    <h5 class="mb-3">Digital Image Processing Results</h5>
+
+    <div class="row g-4">
+
+        <!-- Original image -->
+        <div class="col-md-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h6 class="fw-bold">1. Original Image</h6>
+
+                    <img
+                        src="{{ prediction.original_image.url }}"
+                        class="img-fluid rounded"
+                        alt="Original leaf image"
+                    >
+
+                    <p class="text-muted small mt-2 mb-0">
+                        Uploaded leaf image
+                    </p>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Processed image -->
+        {% if prediction.processed_image %}
+        <div class="col-md-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h6 class="fw-bold">2. Preprocessed Image</h6>
+
+                    <img
+                        src="{{ prediction.processed_image.url }}"
+                        class="img-fluid rounded"
+                        alt="Processed leaf image"
+                    >
+
+                    <p class="text-muted small mt-2 mb-0">
+                        Resizing, denoising and contrast enhancement
+                    </p>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+
+        <!-- Segmented image -->
+        {% if prediction.segmented_image %}
+        <div class="col-md-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h6 class="fw-bold">3. Segmented Image</h6>
+
+                    <img
+                        src="{{ prediction.segmented_image.url }}"
+                        class="img-fluid rounded"
+                        alt="Segmented leaf image"
+                    >
+
+                    <p class="text-muted small mt-2 mb-0">
+                        Leaf region extraction
+                    </p>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+
+        <!-- Binary mask -->
+        {% if prediction.mask_image %}
+        <div class="col-md-3">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h6 class="fw-bold">4. Segmentation Mask</h6>
+
+                    <img
+                        src="{{ prediction.mask_image.url }}"
+                        class="img-fluid rounded"
+                        alt="Binary segmentation mask"
+                        style="image-rendering: pixelated;"
+                    >
+
+                    <p class="text-muted small mt-2 mb-0">
+                        Black: background, white: detected leaf/tissue
+                    </p>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- CNN prediction result -->
+    <div class="card shadow-sm mt-4">
+
+        <div class="card-body p-4">
+
+            <h5 class="fw-bold mb-3">
+                CNN Classification Result
+            </h5>
+
+            {% if prediction.disease_name %}
+
+                {% if prediction.is_healthy %}
+                    <span class="badge bg-success mb-3">
+                        Healthy Leaf
+                    </span>
+                {% else %}
+                    <span class="badge bg-warning text-dark mb-3">
+                        Disease Detected
+                    </span>
+                {% endif %}
+
+                <h3 class="fw-bold">
+                    {{ prediction.disease_name }}
+                </h3>
+
+                <p class="text-muted">
+                    Plant: {{ prediction.plant_name }}
+                </p>
+
+
+                <!-- Confidence -->
+                <div class="mt-4">
+
+                    <div class="d-flex justify-content-between mb-2">
+                        <strong>Prediction Confidence</strong>
+
+                        <strong>
+                            {{ prediction.confidence|floatformat:2 }}%
+                        </strong>
+                    </div>
+
+                    <div
+                        class="progress"
+                        role="progressbar"
+                        aria-valuenow="{{ prediction.confidence }}"
+                        aria-valuemin="0"
+                        aria-valuemax="100"
+                    >
+                        <div
+                            class="progress-bar bg-success"
+                            style="width: {{ prediction.confidence }}%"
+                        >
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- Disease information -->
+                {% if info %}
+
+                <hr class="my-4">
+
+                <h5 class="fw-bold">Disease Information</h5>
+
+                <div class="mt-3">
+                    <h6 class="fw-bold">Symptoms</h6>
+                    <p>{{ info.symptoms }}</p>
+                </div>
+
+                <div class="mt-3">
+                    <h6 class="fw-bold">Prevention</h6>
+                    <p>{{ info.prevention }}</p>
+                </div>
+
+                <div class="mt-3">
+                    <h6 class="fw-bold">Treatment / Guidance</h6>
+                    <p>{{ info.treatment }}</p>
+                </div>
+
+                {% endif %}
+
+                <p class="text-muted small mt-3">
+                    This result is an AI-based prediction and should
+                    not be treated as a definitive agricultural diagnosis.
+                </p>
+
+            {% else %}
+
+                <div class="alert alert-warning">
+                    <strong>Prediction unavailable.</strong>
+
+                    <p class="mb-0 mt-2">
+                        The image was uploaded, but the CNN prediction
+                        could not be completed.
+                    </p>
+                </div>
+
+            {% endif %}
+
+        </div>
+    </div>
+
+
+    <!-- Navigation buttons -->
+    <div class="d-flex gap-2 mt-4">
+
+        <a href="{% url 'upload' %}"
+           class="btn btn-success">
+            Upload Another Image
+        </a>
+
+        <a href="{% url 'history' %}"
+           class="btn btn-outline-secondary">
+            View Prediction History
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

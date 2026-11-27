@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.py[cod]
+db.sqlite3
+media/*
+!media/.gitkeep
+datasets/*
+!datasets/plantvillage/.gitkeep
+ml_model/saved_models/*.keras
+ml_model/results/*.png

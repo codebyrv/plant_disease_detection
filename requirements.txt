@@ -1,0 +1,7 @@
+Django>=5.2,<6.0
+tensorflow>=2.16
+opencv-python
+numpy
+Pillow
+matplotlib
+scikit-learn

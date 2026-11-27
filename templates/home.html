@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Home | LeafCare{% endblock %}
+{% block content %}
+<section class="p-5 bg-light rounded-4">
+  <h1 class="display-5 fw-bold">Plant Disease Detection</h1>
+  <p class="lead">A DIP + CNN based project using OpenCV and MobileNetV2.</p>
+  <a class="btn btn-success btn-lg" href="{% url 'upload' %}">Upload a leaf image</a>
+</section>
+<div class="row g-3 mt-3">
+  <div class="col-md-4"><div class="card card-body h-100"><h5>Image Processing</h5><p>Resize, denoise and enhance leaf images.</p></div></div>
+  <div class="col-md-4"><div class="card card-body h-100"><h5>Segmentation</h5><p>Attempt to isolate the leaf region from its background.</p></div></div>
+  <div class="col-md-4"><div class="card card-body h-100"><h5>CNN Classification</h5><p>Classify the image using a trained MobileNetV2 model.</p></div></div>
+</div>
+{% endblock %}

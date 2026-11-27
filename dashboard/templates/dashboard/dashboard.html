@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Analytics Dashboard{% endblock %}
+{% block content %}
+<h2>Prediction Analytics</h2>
+<div class="row g-3 mb-4">
+  <div class="col-md-4"><div class="card card-body"><small>Total predictions</small><h2>{{ total }}</h2></div></div>
+  <div class="col-md-4"><div class="card card-body"><small>Healthy predictions</small><h2>{{ healthy }}</h2></div></div>
+  <div class="col-md-4"><div class="card card-body"><small>Disease predictions</small><h2>{{ diseased }}</h2></div></div>
+</div>
+<div class="card card-body"><h5>Disease distribution (top 10)</h5><canvas id="diseaseChart"></canvas></div>
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const labels = {{ labels|safe }};
+const values = {{ values|safe }};
+new Chart(document.getElementById('diseaseChart'), {
+  type: 'bar',
+  data: { labels, datasets: [{ label: 'Predictions', data: values }] },
+  options: { responsive: true, indexAxis: 'y' }
+});
+</script>
+{% endblock %}

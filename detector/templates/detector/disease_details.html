@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Disease Details{% endblock %}
+{% block content %}
+<h2>{{ prediction.disease_name|default:"Prediction pending" }}</h2>
+<p><strong>Symptoms:</strong> {{ info.symptoms }}</p>
+<p><strong>Prevention:</strong> {{ info.prevention }}</p>
+<p><strong>Guidance:</strong> {{ info.treatment }}</p>
+<p class="text-muted">Automated predictions are indicative, not a substitute for confirmation by an agricultural expert.</p>
+{% endblock %}

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Prediction History{% endblock %}
+{% block content %}
+<h2>Prediction history</h2>
+<div class="table-responsive"><table class="table table-striped">
+<thead><tr><th>Image</th><th>Plant</th><th>Prediction</th><th>Confidence</th><th>Date</th><th></th></tr></thead>
+<tbody>{% for item in records %}
+<tr><td><img src="{{ item.original_image.url }}" width="65" alt="Uploaded leaf"></td><td>{{ item.plant_name|default:"—" }}</td><td>{{ item.disease_name|default:"Pending" }}</td><td>{{ item.confidence|floatformat:2 }}%</td><td>{{ item.created_at }}</td><td><a href="{% url 'result' item.pk %}">View</a></td></tr>
+{% empty %}<tr><td colspan="6">No predictions yet.</td></tr>{% endfor %}</tbody>
+</table></div>
+{% endblock %}
